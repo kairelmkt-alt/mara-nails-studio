@@ -12,8 +12,16 @@
     return Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   }
 
+  // Campos que a cliente completa antes de enviar (o WhatsApp abre o texto para edição)
+  var CAMPOS = 'Meu nome: \nDia que prefiro: \nMelhor horário para mim: ';
+
   document.querySelectorAll('.js-wpp').forEach(function (a) {
-    a.href = linkWhats('Olá, Stephany! Vi o site da Mara Nails Studio e quero agendar um horário.');
+    a.href = linkWhats(
+      'Olá, Stephany! 💅\n' +
+      'Vim pelo site da Mara Nails Studio e quero agendar um horário.\n\n' +
+      'Serviço: \n' + CAMPOS + '\n\n' +
+      'Fico no aguardo!'
+    );
   });
 
   /* ===== Agenda do Google =====
@@ -95,7 +103,13 @@
       a.className = 'btn btn--linha btn--sm';
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
-      a.href = linkWhats('Olá, Stephany! Tenho interesse no produto ' + p.nome + ' (' + reais(p.preco) + ').');
+      a.href = linkWhats(
+        'Olá, Stephany! 💅\n' +
+        'Vim pelo site da Mara Nails Studio e tenho interesse neste produto:\n\n' +
+        '• *' + p.nome.trim() + '* — ' + reais(p.preco) + '\n\n' +
+        'Meu nome: \n\n' +
+        'Ainda tem disponível? Fico no aguardo!'
+      );
       a.textContent = 'Quero este';
       li.appendChild(a);
 

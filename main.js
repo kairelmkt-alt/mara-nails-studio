@@ -6,7 +6,14 @@
      WHATSAPP: só números, com 55 + DDD. */
   var WHATSAPP = '5563981485350';
 
-  var MSG_PADRAO = 'Olá, Stephany! Vi o site da Mara Nails Studio e quero agendar um horário.';
+  // Campos que a cliente completa antes de enviar (o WhatsApp abre o texto para edição)
+  var CAMPOS = 'Meu nome: \nDia que prefiro: \nMelhor horário para mim: ';
+
+  var MSG_PADRAO =
+    'Olá, Stephany! 💅\n' +
+    'Vim pelo site da Mara Nails Studio e quero agendar um horário.\n\n' +
+    'Serviço: \n' + CAMPOS + '\n\n' +
+    'Fico no aguardo!';
 
   function linkWhats(texto) {
     return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto);
@@ -40,15 +47,17 @@
     var linhas = escolhidos.map(function (b) {
       var preco = Number(b.dataset.preco);
       total += preco;
-      return '• ' + b.dataset.nome + ' – ' + reais(preco);
+      return '• ' + b.dataset.nome + ' — ' + reais(preco);
     });
     qtdEl.textContent = escolhidos.length === 1 ? '1 serviço' : escolhidos.length + ' serviços';
     totalEl.textContent = reais(total);
     enviar.href = linkWhats(
-      'Olá, Stephany! Vi o site da Mara Nails Studio e quero agendar:\n' +
-      linhas.join('\n') +
-      '\nTotal: ' + reais(total) +
-      '\n\nQuais horários você tem disponíveis?'
+      'Olá, Stephany! 💅\n' +
+      'Vim pelo site da Mara Nails Studio e quero agendar:\n\n' +
+      linhas.join('\n') + '\n\n' +
+      '*Total estimado: ' + reais(total) + '*\n\n' +
+      CAMPOS + '\n\n' +
+      'Pode me passar os horários livres? Fico no aguardo!'
     );
     barra.hidden = false;
     document.body.classList.add('tem-pedido');
