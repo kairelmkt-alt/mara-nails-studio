@@ -327,6 +327,35 @@ p { margin: 0; }
 .lembrete__acoes { display: flex; flex-wrap: wrap; gap: 10px; }
 .lembrete__acoes .btn--wpp { flex: 1; }
 
+/* ---------- Formulário rápido do WhatsApp ---------- */
+.zap {
+  width: min(30rem, calc(100% - 32px)); max-height: calc(100dvh - 32px);
+  padding: 0; border: 0; border-radius: 28px;
+  background: var(--perola); color: var(--texto);
+  box-shadow: 0 30px 80px -20px rgba(58, 20, 38, .55);
+}
+.zap::backdrop { background: rgba(58, 20, 38, .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.zap[open] { animation: zap-entra .22s ease-out; }
+@keyframes zap-entra { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.zap__form { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 26px 22px 20px; }
+.zap__fechar {
+  position: absolute; top: 12px; right: 12px; width: 40px; height: 40px;
+  border: 0; border-radius: 50%; background: transparent; color: var(--texto-suave);
+  font-size: 1.8rem; line-height: 1; cursor: pointer;
+}
+.zap__fechar:hover { background: var(--blush); color: var(--vinho); }
+.zap__titulo { font-size: 1.7rem; padding-right: 40px; }
+.zap__resumo { background: var(--blush); border-radius: 16px; padding: 12px 14px; font-size: .95rem; }
+.zap__resumo ul { margin: 0; padding-left: 1.1em; }
+.zap__total { font-family: var(--f-titulo); font-size: 1.15rem; color: var(--framboesa); margin-top: 6px; }
+.zap__dica { font-size: .88rem; color: var(--texto-suave); margin-top: -4px; }
+.zap__enviar { width: 100%; }
+.zap__priv { font-size: .82rem; color: var(--texto-suave); text-align: center; }
+.zap .campo[hidden], .zap .campo-duplo[hidden] { display: none; }
+.zap .campo-duplo > * { min-width: 0; }
+.zap .campo input, .zap .campo select { width: 100%; min-width: 0; box-sizing: border-box; }
+@media (max-width: 420px) { .zap .campo-duplo { grid-template-columns: 1fr; } }
+
 /* ---------- Responsivo ---------- */
 @media (max-width: 960px) {
   .cardapio { grid-template-columns: 1fr; }

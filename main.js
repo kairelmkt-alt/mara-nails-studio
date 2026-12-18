@@ -1,32 +1,11 @@
-/* Mara Nails Studio — interações do site (sem bibliotecas externas) */
+/* Mara Nails Studio — interações da página inicial (sem bibliotecas externas).
+   Os botões de WhatsApp abrem o formulário rápido de whats-form.js. */
 (function () {
   'use strict';
-
-  /* ===== Configuração =====
-     WHATSAPP: só números, com 55 + DDD. */
-  var WHATSAPP = '5563981485350';
-
-  // Campos que a cliente completa antes de enviar (o WhatsApp abre o texto para edição)
-  var CAMPOS = 'Meu nome: \nDia que prefiro: \nMelhor horário para mim: ';
-
-  var MSG_PADRAO =
-    'Olá, Stephany! 💅\n' +
-    'Vim pelo site da Mara Nails Studio e quero agendar um horário.\n\n' +
-    'Serviço: \n' + CAMPOS + '\n\n' +
-    'Fico no aguardo!';
-
-  function linkWhats(texto) {
-    return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto);
-  }
 
   function reais(valor) {
     return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   }
-
-  // Botões gerais de WhatsApp já saem com uma mensagem de saudação
-  document.querySelectorAll('.js-wpp').forEach(function (a) {
-    a.href = linkWhats(MSG_PADRAO);
-  });
 
   /* ===== Montar o atendimento ===== */
   var itens = Array.prototype.slice.call(document.querySelectorAll('.item'));
@@ -36,29 +15,22 @@
   var enviar = document.querySelector('[data-pedido-enviar]');
   var limpar = document.querySelector('[data-pedido-limpar]');
 
+  function escolhidos() {
+    return itens
+      .filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })
+      .map(function (b) { return { nome: b.dataset.nome, preco: Number(b.dataset.preco) }; });
+  }
+
   function atualizar() {
-    var escolhidos = itens.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
-    if (!escolhidos.length) {
+    var lista = escolhidos();
+    if (!lista.length) {
       barra.hidden = true;
       document.body.classList.remove('tem-pedido');
       return;
     }
-    var total = 0;
-    var linhas = escolhidos.map(function (b) {
-      var preco = Number(b.dataset.preco);
-      total += preco;
-      return '• ' + b.dataset.nome + ' — ' + reais(preco);
-    });
-    qtdEl.textContent = escolhidos.length === 1 ? '1 serviço' : escolhidos.length + ' serviços';
+    var total = lista.reduce(function (s, i) { return s + i.preco; }, 0);
+    qtdEl.textContent = lista.length === 1 ? '1 serviço' : lista.length + ' serviços';
     totalEl.textContent = reais(total);
-    enviar.href = linkWhats(
-      'Olá, Stephany! 💅\n' +
-      'Vim pelo site da Mara Nails Studio e quero agendar:\n\n' +
-      linhas.join('\n') + '\n\n' +
-      '*Total estimado: ' + reais(total) + '*\n\n' +
-      CAMPOS + '\n\n' +
-      'Pode me passar os horários livres? Fico no aguardo!'
-    );
     barra.hidden = false;
     document.body.classList.add('tem-pedido');
   }
@@ -69,6 +41,11 @@
       b.setAttribute('aria-pressed', ativo ? 'false' : 'true');
       atualizar();
     });
+  });
+
+  enviar.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.MaraWhats.abrir({ servicos: escolhidos() });
   });
 
   limpar.addEventListener('click', function () {
